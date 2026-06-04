@@ -213,7 +213,7 @@ When pasting into a plain Markdown instruction file, remove the `--- name / desc
 Clone the published repository:
 
 ```sh
-git clone https://github.com/rthk4w2dd4-create/gentle-project-lounge.git
+git clone https://github.com/gentle-ai-lab/gentle-project-lounge.git
 ```
 
 ### First-Run Check
