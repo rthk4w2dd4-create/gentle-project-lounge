@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 This project follows a simple release format inspired by Keep a Changelog and uses semantic versioning where practical.
 
+## [0.2.0] - 2026-06-04
+
+Documentation and discoverability polish, plus a more approachable trigger.
+
+### Added
+
+- `think:` as an alias for the `lm:` typed trigger, for users who prefer a plainer word.
+- A "Related" section linking the companion skill [gentle-sanity-check](https://github.com/gentle-ai-lab/gentle-sanity-check) and the gentle-ai-lab family, in both README and SKILL.md.
+- An explicit note that the skill shapes the agent's disposition and never blocks a clear work request.
+- A front-loaded one-line contrast with plan mode in the README.
+- `AGENTS.md` called out as a generic instruction target.
+
+### Changed
+
+- Cleaned the README source by removing stray leading indentation introduced during an earlier paste. Rendering is unchanged.
+
 ## [0.1.0] - 2026-06-04
 
 Initial release of Gentle Project Lounge, an instruction-only skill for explicit thinking space before implementation.

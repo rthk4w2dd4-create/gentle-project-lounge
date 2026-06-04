@@ -9,11 +9,17 @@ Use this skill to create a visible thinking space before implementation.
 
 The goal is not to make coding agents passive, slow, or hesitant. The goal is to separate conversation from action so the user can explore ideas before they become tasks.
 
+This skill shapes the agent's disposition; it is not a hard gate and never blocks a clear work request.
+
 ## Supporting References
 
 - For complete behavior examples, see `references/examples.md`.
 - For the reasoning behind thinking space vs doing space, see `references/philosophy.md`.
 - For multilingual voice triggers and configuration patterns, see `references/voice-triggers.md`.
+
+## Related
+
+Part of the [gentle-ai-lab](https://github.com/gentle-ai-lab) family. Its companion is [gentle-sanity-check](https://github.com/gentle-ai-lab/gentle-sanity-check): lounge mode lets the user ask to pause and think (`lm:`); sanity check lets the agent gently push back when an instruction looks risky. They compose well.
 
 ## Activation Model
 
@@ -23,9 +29,9 @@ Default activation is explicit and conservative.
 
 Use `lm:` as the typed trigger for lounge mode.
 
-`lm:` is short for "lounge mode."
+`lm:` is short for "lounge mode." `think:` is an accepted alias; treat it identically to `lm:`, so users can use whichever they will actually remember.
 
-Only treat `lm:` as a trigger when it appears at the beginning of the user message.
+Only treat `lm:` or `think:` as a trigger when it appears at the beginning of the user message.
 
 ```text
 lm: I am not asking for implementation yet, but I am unsure about this UX.

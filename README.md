@@ -1,291 +1,297 @@
 # gentle-project-lounge
 
-  Stop turning every thought into a task.
+Stop turning every thought into a task.
 
-  A calmer, more companionable way to work with coding agents.
+A calmer, more companionable way to work with coding agents.
 
-  Use `lm:` (short for "lounge mode") or a clear voice cue when you want thinking space before implementation. Clear work requests still proceed normally.
+Use `lm:` (or the alias `think:`) or a clear voice cue when you want thinking space before implementation. Clear work requests still proceed normally.
 
-  ## What It Is
+Part of the [gentle-ai-lab](https://github.com/gentle-ai-lab) family.
 
-  `gentle-project-lounge` is an instruction-only lounge-mode skill for coding agents.
+> **You stay in control.** This shapes the agent's disposition; it is not a hard gate and
+> never blocks a clear work request. And it is not plan mode: plan mode plans a task,
+> lounge mode asks whether it's a task yet.
 
-  It creates a visible boundary between:
+## What It Is
 
-  - **Thinking space:** explore uncertainty, taste, direction, constraints, and "should this become a task?"
-  - **Doing space:** edit files, write code, run commands, fix bugs, commit, push, publish, or create artifacts.
+`gentle-project-lounge` is an instruction-only lounge-mode skill for coding agents.
 
-  The experience should feel less like operating a task machine and more like working with a thoughtful collaborator: calm, bounded, team-like, and easy to hand off.
+It creates a visible boundary between:
 
-  ## Before / After
+- **Thinking space:** explore uncertainty, taste, direction, constraints, and "should this become a task?"
+- **Doing space:** edit files, write code, run commands, fix bugs, commit, push, publish, or create artifacts.
 
-  Same half-formed thought. Two very different responses.
+The experience should feel less like operating a task machine and more like working with a thoughtful collaborator: calm, bounded, team-like, and easy to hand off.
 
-  **Without lounge mode**
+## Before / After
 
-  ```text
-  User:  I do not know yet, but the onboarding feels heavier than it should.
+Same half-formed thought. Two very different responses.
 
-  Agent: Good catch — let's fix it.
-         - edited OnboardingWizard.tsx
-         - removed two steps from steps.config.ts
-         - updated onboarding.test.ts
-         Done. Onboarding is now 3 steps instead of 5.
-  ```
+**Without lounge mode**
 
-  A passing feeling just became five file edits you never asked for.
+```text
+User:  I do not know yet, but the onboarding feels heavier than it should.
 
-  **With lounge mode**
+Agent: Good catch — let's fix it.
+       - edited OnboardingWizard.tsx
+       - removed two steps from steps.config.ts
+       - updated onboarding.test.ts
+       Done. Onboarding is now 3 steps instead of 5.
+```
 
-  ```text
-  User:  lm: I do not know yet, but the onboarding feels heavier than it should.
+A passing feeling just became five file edits you never asked for.
 
-  Agent: Lounge mode is on.
-         I will treat this as thinking space, not an implementation request yet.
+**With lounge mode**
 
-         Picked up:
-         - The onboarding may feel too heavy before the user sees the value.
-         - This reads as a pacing and copy concern, not a request to edit files.
+```text
+User:  lm: I do not know yet, but the onboarding feels heavier than it should.
 
-         Status: Candidate task.
-  ```
+Agent: Lounge mode is on.
+       I will treat this as thinking space, not an implementation request yet.
 
-  Nothing is changed yet. The thought is held, named, and ready to become work only when you say so.
+       Picked up:
+       - The onboarding may feel too heavy before the user sees the value.
+       - This reads as a pacing and copy concern, not a request to edit files.
 
-  ## How This Differs From Plan Mode
+       Status: Candidate task.
+```
 
-  Plan mode (and "ask" or "chat" modes in some tools) already assumes the thing *is* a task: it pauses editing to produce an ordered plan for work that is about to happen. Lounge mode sits one step
-  earlier. It holds the question "should this even become a task yet?" open — so you can talk through a feeling, a direction, or a constraint without generating a plan, a diff, or a list of steps. Lounge
-  mode is not a planner and not a binary edit lock; it is a labeled thinking space that ends the moment you ask to begin. The two compose well: think in lounge mode, then hand off into plan mode or
-  implementation once the goal is clear.
+Nothing is changed yet. The thought is held, named, and ready to become work only when you say so.
 
-  ## Activation
+## How This Differs From Plan Mode
 
-  Default activation is explicit and conservative.
+Plan mode (and "ask" or "chat" modes in some tools) already assumes the thing *is* a task: it pauses editing to produce an ordered plan for work that is about to happen. Lounge mode sits one step earlier. It holds the question "should this even become a task yet?" open — so you can talk through a feeling, a direction, or a constraint without generating a plan, a diff, or a list of steps. Lounge mode is not a planner and not a binary edit lock; it is a labeled thinking space that ends the moment you ask to begin. The two compose well: think in lounge mode, then hand off into plan mode or implementation once the goal is clear.
 
-  ### Typed Trigger
-  
-  Use `lm:` at the beginning of a message:
+## Activation
 
-  ```text
-  lm: I am not asking for implementation yet, but I am unsure about this UX.
-  ```
+Default activation is explicit and conservative.
 
-  ### Voice Cues
+### Typed Trigger
 
-  Use a clear opening cue when dictating:
+Use `lm:` (or its alias `think:`) at the beginning of a message:
 
-  - "thinking out loud..."
-  - "not a task yet..."
-  - "I do not know yet, but..."
-  - "I am not sure yet, but..."
-  - "do not implement this yet..."
-  - 「考え中なんだけど...」
-  - 「まだ実装しないで...」
+```text
+lm: I am not asking for implementation yet, but I am unsure about this UX.
+```
 
-  Users can use equivalent phrases in their own language. See [voice-triggers.md](skills/gentle-project-lounge/references/voice-triggers.md) for multilingual examples and customization patterns.
+`think:` behaves identically to `lm:`. Use whichever you will actually remember.
 
-  Topic-shift phrases such as "by the way" or 「ところで」 are weak signals. They should not be default lounge triggers. Users may configure them in guided or ambient mode if that matches their workflow.
+### Voice Cues
 
-  ### Accidental Activation Protection
+Use a clear opening cue when dictating:
 
-  Voice cues should not block clear work.
+- "thinking out loud..."
+- "not a task yet..."
+- "I do not know yet, but..."
+- "I am not sure yet, but..."
+- "do not implement this yet..."
+- 「考え中なんだけど...」
+- 「まだ実装しないで...」
 
-  - "thinking out loud, go check the parser" means normal work.
-  - "by the way, update the README and run tests" means normal work.
-  - "I do not know yet, but do not implement this. Help me think it through" means lounge mode.
+Users can use equivalent phrases in their own language. See [voice-triggers.md](skills/gentle-project-lounge/references/voice-triggers.md) for multilingual examples and customization patterns.
 
-  In strict mode, only `lm:` and explicitly configured cues activate lounge mode. Guided mode may use natural voice cues when no clear work request follows. Ambient mode may infer lounge mode from
-  context, but it is advanced and should not be the default.
+Topic-shift phrases such as "by the way" or 「ところで」 are weak signals. They should not be default lounge triggers. Users may configure them in guided or ambient mode if that matches their workflow.
 
-  ## Status Labels
+### Accidental Activation Protection
 
-  Use three default labels:
+Voice cues should not block clear work.
 
-  - **Conversation only** - a feeling, observation, or uncertainty has been discussed, but no specific change is identifiable yet.
-  - **Candidate task** - a specific surface, behavior, or constraint has emerged that could become work later.
-  - **Ready for handoff** - the goal and constraints are clear enough to turn into implementation instructions.
+- "thinking out loud, go check the parser" means normal work.
+- "by the way, update the README and run tests" means normal work.
+- "I do not know yet, but do not implement this. Help me think it through" means lounge mode.
 
-  ## Leaving Lounge Mode
+In strict mode, only `lm:` and explicitly configured cues activate lounge mode. Guided mode may use natural voice cues when no clear work request follows. Ambient mode may infer lounge mode from context, but it is advanced and should not be the default.
 
-  Lounge mode ends immediately when the user gives a clear implementation request, asks to begin work, or uses a configured implementation word such as `go`.
+## Status Labels
 
-  No ceremony is required. The agent should proceed with normal work once the user clearly moves to doing space.
+Use three default labels:
 
-  ```text
-  User: Okay, shorten the onboarding copy. go
-  Agent: Got it. I will shorten the onboarding copy and verify the change.
-  ```
+- **Conversation only** - a feeling, observation, or uncertainty has been discussed, but no specific change is identifiable yet.
+- **Candidate task** - a specific surface, behavior, or constraint has emerged that could become work later.
+- **Ready for handoff** - the goal and constraints are clear enough to turn into implementation instructions.
 
-  ## Lounge Snapshot
+## Leaving Lounge Mode
 
-  When the user asks what has been captured, or when the conversation reaches a useful pause:
+Lounge mode ends immediately when the user gives a clear implementation request, asks to begin work, or uses a configured implementation word such as `go`.
 
-  ```text
-  Lounge snapshot
+No ceremony is required. The agent should proceed with normal work once the user clearly moves to doing space.
 
-  Picked up:
-  - ...
+```text
+User: Okay, shorten the onboarding copy. go
+Agent: Got it. I will shorten the onboarding copy and verify the change.
+```
 
-  Not acting on:
-  - ...
+## Lounge Snapshot
 
-  Possible handoff:
-  - ...
+When the user asks what has been captured, or when the conversation reaches a useful pause:
 
-  Status:
-  Conversation only.
-  ```
+```text
+Lounge snapshot
 
-  ## Handoff
+Picked up:
+- ...
 
-  When the user asks to turn the lounge conversation into implementation instructions:
+Not acting on:
+- ...
 
-  ```text
-  Implementation handoff
+Possible handoff:
+- ...
 
-  Goal:
-  - ...
+Status:
+Conversation only.
+```
 
-  Change requests:
-  - ...
+## Handoff
 
-  Files likely affected:
-  - ...
+When the user asks to turn the lounge conversation into implementation instructions:
 
-  Important constraints:
-  - ...
+```text
+Implementation handoff
 
-  Do not change:
-  - ...
-  ```
+Goal:
+- ...
 
-  Do not begin implementation from lounge mode unless the user explicitly asks to start the work.
+Change requests:
+- ...
 
-  ## Installation And Adaptation
-  
-  This repository is Markdown-only. It can be used as an Agent Skill where supported, or adapted into project instruction files for tools that do not use Agent Skills.
+Files likely affected:
+- ...
 
-  ### Codex
+Important constraints:
+- ...
 
-  Use the project skill path when your Codex environment supports project-scoped skills:
+Do not change:
+- ...
+```
 
-  ```sh
-  mkdir -p .codex/skills
-  cp -R skills/gentle-project-lounge .codex/skills/
-  ```
+Do not begin implementation from lounge mode unless the user explicitly asks to start the work.
 
-  Discovery behavior can vary by environment. If project skills are not picked up automatically, copy the contents of `skills/gentle-project-lounge/SKILL.md` into the project instructions your environment
-  uses.
+## Installation And Adaptation
 
-  ### Claude Code
+This repository is Markdown-only. It can be used as an Agent Skill where supported, or adapted into project instruction files for tools that do not use Agent Skills.
 
-  Claude Code project skills live under `.claude/skills/<skill-name>/SKILL.md`:
+### Codex
 
-  ```sh
-  mkdir -p .claude/skills
-  cp -R skills/gentle-project-lounge .claude/skills/
-  ```
+Use the project skill path when your Codex environment supports project-scoped skills:
 
-  ### Cursor
+```sh
+mkdir -p .codex/skills
+cp -R skills/gentle-project-lounge .codex/skills/
+```
 
-  Cursor rules are not Agent Skills, so treat this as an adaptation. Create a project rule with Cursor-style `.mdc` frontmatter:
+Discovery behavior can vary by environment. If project skills are not picked up automatically, copy the contents of `skills/gentle-project-lounge/SKILL.md` into the project instructions your environment uses.
 
-  ```sh
-  mkdir -p .cursor/rules
-  ```
+### Claude Code
 
-  ```md
-  ---
-  description: Use lounge mode when the user explicitly asks for thinking space before implementation.
-  alwaysApply: false
-  ---
+Claude Code project skills live under `.claude/skills/<skill-name>/SKILL.md`:
 
-  # Gentle Project Lounge
+```sh
+mkdir -p .claude/skills
+cp -R skills/gentle-project-lounge .claude/skills/
+```
 
-  Paste or summarize the guidance from `skills/gentle-project-lounge/SKILL.md` here.
-  ```
+### Cursor
 
-  `SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If you want examples and multilingual trigger lists available in Cursor, copy
-  `skills/gentle-project-lounge/references/` too and adjust paths, or paste the relevant sections into the `.mdc` file.
+Cursor rules are not Agent Skills, so treat this as an adaptation. Create a project rule with Cursor-style `.mdc` frontmatter:
 
-  ### GitHub Copilot
-  
-  Copilot custom instructions are not Agent Skills. Use a supported project instruction path such as `.github/copilot-instructions.md` or `AGENTS.md`.
+```sh
+mkdir -p .cursor/rules
+```
 
-  Append or paste the relevant guidance from `skills/gentle-project-lounge/SKILL.md` into an existing instruction file. When pasting into plain instruction files, remove the `--- name / description ---`
-  frontmatter.
+```md
+---
+description: Use lounge mode when the user explicitly asks for thinking space before implementation.
+alwaysApply: false
+---
 
-  For a new Copilot instruction file only:
+# Gentle Project Lounge
 
-  ```sh
-  mkdir -p .github
-  cp skills/gentle-project-lounge/SKILL.md .github/copilot-instructions.md
-  ```
+Paste or summarize the guidance from `skills/gentle-project-lounge/SKILL.md` here.
+```
 
-  Run that only when `.github/copilot-instructions.md` does not already exist. If it does, paste in the relevant lounge-mode guidance instead of overwriting the file.
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If you want examples and multilingual trigger lists available in Cursor, copy `skills/gentle-project-lounge/references/` too and adjust paths, or paste the relevant sections into the `.mdc` file.
 
-  `SKILL.md` is self-contained enough to use by itself. Supporting references are optional. If you want examples and multilingual trigger lists available, copy `skills/gentle-project-lounge/references/`
-  too and adjust paths, or paste the relevant sections into the instruction file.
+### GitHub Copilot
 
-  ### Generic Markdown Instructions
+Copilot custom instructions are not Agent Skills. Use a supported project instruction path such as `.github/copilot-instructions.md` or `AGENTS.md`.
 
-  For any other coding agent, copy `skills/gentle-project-lounge/SKILL.md` into the project instruction, rules, memory, or agent guidance file supported by that tool.
+Append or paste the relevant guidance from `skills/gentle-project-lounge/SKILL.md` into an existing instruction file. When pasting into plain instruction files, remove the `--- name / description ---` frontmatter.
 
-  When pasting into a plain Markdown instruction file, remove the `--- name / description ---` frontmatter. Append to existing instructions rather than overwriting them.
+For a new Copilot instruction file only:
 
-  `SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If the target tool supports multiple instruction files, copy
-  `skills/gentle-project-lounge/references/` too and adjust paths. Otherwise, paste the relevant examples or voice trigger sections into the target instruction file.
+```sh
+mkdir -p .github
+cp skills/gentle-project-lounge/SKILL.md .github/copilot-instructions.md
+```
 
-  Clone the published repository:
-  
-  ```sh
-  git clone https://github.com/gentle-ai-lab/gentle-project-lounge.git
-  ```
+Run that only when `.github/copilot-instructions.md` does not already exist. If it does, paste in the relevant lounge-mode guidance instead of overwriting the file.
 
-  ### First-Run Check
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional. If you want examples and multilingual trigger lists available, copy `skills/gentle-project-lounge/references/` too and adjust paths, or paste the relevant sections into the instruction file.
 
-  After installation or adaptation, try:
+### Generic Markdown Instructions
 
-  ```text
-  lm: testing lounge mode
-  ```
+For any other coding agent, copy `skills/gentle-project-lounge/SKILL.md` into the project instruction, rules, memory, or agent guidance file supported by that tool (for example `AGENTS.md`).
 
-  Expected: the agent replies with a short lounge boundary message and does not start implementation.
+When pasting into a plain Markdown instruction file, remove the `--- name / description ---` frontmatter. Append to existing instructions rather than overwriting them.
 
-  ## Safety And Privacy
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If the target tool supports multiple instruction files, copy `skills/gentle-project-lounge/references/` too and adjust paths. Otherwise, paste the relevant examples or voice trigger sections into the target instruction file.
 
-  This skill is instruction-only:
+Clone the published repository:
 
-  - No scripts.
-  - No dependencies.
-  - No executable behavior.
-  - No telemetry.
-  - No network calls.
-  - No data collection.
+```sh
+git clone https://github.com/gentle-ai-lab/gentle-project-lounge.git
+```
 
-  It should not encourage agents to store private thoughts outside the current project context. It supports calm project collaboration, not therapy, diagnosis, dependency, or emotional roleplay.
+### First-Run Check
 
-  ## References
+After installation or adaptation, try:
 
-  - [SKILL.md](skills/gentle-project-lounge/SKILL.md) - core behavior.
-  - [examples.md](skills/gentle-project-lounge/references/examples.md) - complete examples.
-  - [voice-triggers.md](skills/gentle-project-lounge/references/voice-triggers.md) - multilingual voice cues and configuration.
-  - [philosophy.md](skills/gentle-project-lounge/references/philosophy.md) - thinking space vs doing space.
+```text
+lm: testing lounge mode
+```
 
-  ## Compatibility
+Expected: the agent replies with a short lounge boundary message and does not start implementation.
 
-  `gentle-project-lounge` is designed for Agent Skills style workflows and Markdown-based project instruction systems. It does not require a specific vendor, runtime, package manager, extension, or hosted
-  service.
+## Safety And Privacy
 
-  Use of this repository does not imply endorsement by any platform or agent provider.
-  
-  ## Contributing
+This skill is instruction-only:
 
-  Contributions are welcome when they preserve the core intent: explicit lounge mode, clear implementation boundaries, instruction-only portability, and a calm team-like working experience.
+- No scripts.
+- No dependencies.
+- No executable behavior.
+- No telemetry.
+- No network calls.
+- No data collection.
 
-  See [CONTRIBUTING.md](CONTRIBUTING.md).
+It should not encourage agents to store private thoughts outside the current project context. It supports calm project collaboration, not therapy, diagnosis, dependency, or emotional roleplay.
 
-  ## License
+## References
 
-  MIT. See [LICENSE](LICENSE).
+- [SKILL.md](skills/gentle-project-lounge/SKILL.md) - core behavior.
+- [examples.md](skills/gentle-project-lounge/references/examples.md) - complete examples.
+- [voice-triggers.md](skills/gentle-project-lounge/references/voice-triggers.md) - multilingual voice cues and configuration.
+- [philosophy.md](skills/gentle-project-lounge/references/philosophy.md) - thinking space vs doing space.
+
+## Related
+
+Its companion is [gentle-sanity-check](https://github.com/gentle-ai-lab/gentle-sanity-check):
+where lounge mode lets **you** ask to pause and think (`lm:`), sanity check lets the
+**agent** gently push back when an instruction looks risky — and run it the moment you say
+`go`. Two directions of one idea; they compose well. Both are part of the
+[gentle-ai-lab](https://github.com/gentle-ai-lab) family.
+
+## Compatibility
+
+`gentle-project-lounge` is designed for Agent Skills style workflows and Markdown-based project instruction systems. It does not require a specific vendor, runtime, package manager, extension, or hosted service.
+
+Use of this repository does not imply endorsement by any platform or agent provider.
+
+## Contributing
+
+Contributions are welcome when they preserve the core intent: explicit lounge mode, clear implementation boundaries, instruction-only portability, and a calm team-like working experience.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
