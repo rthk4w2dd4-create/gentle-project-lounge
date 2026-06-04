@@ -42,10 +42,8 @@ Lounge configuration:
 - activation_mode: strict
 - typed_trigger: lm:
 - voice_openers:
-  - "by the way"
   - "thinking out loud"
   - "I don't know yet, but"
-  - "ところで"
   - "よくわかんないんだけど"
   - "考えがまとまってないんだけど"
 - voice_closers:
@@ -71,11 +69,31 @@ Examples:
 - "by the way, update the README and run tests" means normal work.
 - "I don't know yet, but don't implement this. Help me think it through" means lounge mode.
 
+## Weak Cues And User-Configured Cues
+
+Topic-shift phrases are weak signals. They should not be default lounge triggers because they are often followed by normal work requests.
+
+Examples:
+
+- English: "by the way"
+- Japanese: 「ところで」
+- Chinese Simplified: “顺便说一下”
+- Spanish: “por cierto”
+- French: “au fait”
+- German: “übrigens”
+- Portuguese: “a propósito”
+- Korean: “그런데”
+- Hindi: “वैसे”
+- Arabic: “بالمناسبة”
+- Indonesian: “ngomong-ngomong”
+- Vietnamese: “nhân tiện”
+
+Users may configure these in guided or ambient mode if that matches their workflow, but strict mode should not treat them as defaults.
+
 ## Multilingual Voice Opening Cues
 
 ### English
 
-- "by the way"
 - "thinking out loud"
 - "not a task yet"
 - "I don't know yet, but..."
@@ -84,7 +102,6 @@ Examples:
 
 ### Japanese
 
-- 「ところで」
 - 「考え中なんだけど」
 - 「まだ実装しないで」
 - 「よくわかんないんだけど」
@@ -93,7 +110,6 @@ Examples:
 
 ### Chinese Simplified
 
-- “顺便说一下”
 - “我先想一想”
 - “先别实现”
 - “我还不太清楚，但是...”
@@ -102,7 +118,6 @@ Examples:
 
 ### Spanish
 
-- “por cierto”
 - “estoy pensando en voz alta”
 - “todavía no lo implementes”
 - “no lo tengo claro todavía, pero...”
@@ -110,7 +125,6 @@ Examples:
 
 ### French
 
-- “au fait”
 - “je réfléchis à voix haute”
 - “ne l’implémente pas encore”
 - “je ne sais pas encore, mais...”
@@ -118,7 +132,6 @@ Examples:
 
 ### German
 
-- “übrigens”
 - “ich denke laut nach”
 - “noch keine Aufgabe”
 - “ich weiß es noch nicht, aber...”
@@ -126,7 +139,6 @@ Examples:
 
 ### Portuguese
 
-- “a propósito”
 - “estou pensando em voz alta”
 - “ainda não implemente”
 - “ainda não sei bem, mas...”
@@ -134,7 +146,6 @@ Examples:
 
 ### Korean
 
-- “그런데”
 - “생각을 정리하는 중인데”
 - “아직 구현하지 마”
 - “아직 잘 모르겠는데”
@@ -142,7 +153,6 @@ Examples:
 
 ### Hindi
 
-- “वैसे”
 - “मैं ज़ोर से सोच रहा हूँ”
 - “अभी इसे लागू मत करो”
 - “मुझे अभी साफ़ नहीं है, लेकिन...”
@@ -150,7 +160,6 @@ Examples:
 
 ### Arabic
 
-- “بالمناسبة”
 - “أفكر بصوت عال”
 - “لا تنفذ هذا بعد”
 - “لست متأكدًا بعد، لكن...”
@@ -158,7 +167,6 @@ Examples:
 
 ### Indonesian
 
-- “ngomong-ngomong”
 - “aku sedang berpikir keras”
 - “jangan implementasikan dulu”
 - “aku belum yakin, tapi...”
@@ -166,7 +174,6 @@ Examples:
 
 ### Vietnamese
 
-- “nhân tiện”
 - “tôi đang nghĩ thành lời”
 - “đừng triển khai vội”
 - “tôi chưa rõ lắm, nhưng...”

@@ -23,6 +23,8 @@ Default activation is explicit and conservative.
 
 Use `lm:` as the typed trigger for lounge mode.
 
+`lm:` is short for "lounge mode."
+
 Only treat `lm:` as a trigger when it appears at the beginning of the user message.
 
 ```text
@@ -44,6 +46,8 @@ Examples:
 - 「まだ実装しないで...」
 
 Users can use equivalent phrases in their own language. See `references/voice-triggers.md` for a longer multilingual list.
+
+Topic-shift phrases such as "by the way" or 「ところで」 are weak signals. They should not be default lounge triggers. Users may configure them in guided or ambient mode if that matches their workflow.
 
 ### Voice Closing Cues
 
@@ -67,10 +71,8 @@ Lounge configuration:
 - activation_mode: strict
 - typed_trigger: lm:
 - voice_openers:
-  - "by the way"
   - "thinking out loud"
   - "I don't know yet, but"
-  - "ところで"
   - "よくわかんないんだけど"
   - "考えがまとまってないんだけど"
 - voice_closers:
@@ -117,6 +119,17 @@ Examples:
 - "by the way, update the README and run tests" means normal work.
 - "I do not know yet, but do not implement this. Help me think it through" means lounge mode.
 
+## Leaving Lounge Mode
+
+Lounge mode ends immediately when the user gives a clear implementation request, asks to begin work, or uses a configured implementation word such as `go`.
+
+No ceremony is required to leave lounge mode. Proceed with normal work once the user clearly moves to doing space.
+
+```text
+User: Okay, shorten the onboarding copy. go
+Agent: Got it. I will shorten the onboarding copy and verify the change.
+```
+
 ## Clear Exclusions
 
 Do not use lounge behavior when the user clearly asks to:
@@ -144,7 +157,14 @@ Lounge mode is on.
 I will treat this as thinking space, not an implementation request yet.
 ```
 
-Keep it short. Do not over-explain.
+Light natural variation is fine as long as it stays short and clear:
+
+```text
+Lounge mode is on.
+I’ll treat this as thinking space, not implementation yet.
+```
+
+Keep the start message short. Do not over-explain.
 
 ## Response Behavior
 
@@ -164,14 +184,9 @@ When lounge mode is active:
 
 Use three default labels:
 
-- Conversation only
-- Candidate task
-- Ready for handoff
-
-Optional extended labels may appear in examples or supporting notes:
-
-- Still exploring
-- Parked for later
+- Conversation only: a feeling, observation, or uncertainty has been discussed, but no specific change is identifiable yet.
+- Candidate task: a specific surface, behavior, or constraint has emerged that could become work later.
+- Ready for handoff: the goal and constraints are clear enough to turn into implementation instructions.
 
 ## Lounge Snapshot
 

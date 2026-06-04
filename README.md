@@ -4,7 +4,7 @@ Stop turning every thought into a task.
 
 A calmer, more companionable way to work with coding agents.
 
-Use `lm:` or a clear voice cue when you want thinking space before implementation. Clear work requests still proceed normally.
+Use `lm:` (short for "lounge mode") or a clear voice cue when you want thinking space before implementation. Clear work requests still proceed normally.
 
 ## What It Is
 
@@ -64,6 +64,8 @@ Use a clear opening cue when dictating:
 
 Users can use equivalent phrases in their own language. See [voice-triggers.md](skills/gentle-project-lounge/references/voice-triggers.md) for multilingual examples and customization patterns.
 
+Topic-shift phrases such as "by the way" or 「ところで」 are weak signals. They should not be default lounge triggers. Users may configure them in guided or ambient mode if that matches their workflow.
+
 ### Accidental Activation Protection
 
 Voice cues should not block clear work.
@@ -78,9 +80,20 @@ In strict mode, only `lm:` and explicitly configured cues activate lounge mode. 
 
 Use three default labels:
 
-- **Conversation only** - nothing has become a task.
-- **Candidate task** - there may be something worth doing later.
-- **Ready for handoff** - the discussion is ready to become implementation instructions.
+- **Conversation only** - a feeling, observation, or uncertainty has been discussed, but no specific change is identifiable yet.
+- **Candidate task** - a specific surface, behavior, or constraint has emerged that could become work later.
+- **Ready for handoff** - the goal and constraints are clear enough to turn into implementation instructions.
+
+## Leaving Lounge Mode
+
+Lounge mode ends immediately when the user gives a clear implementation request, asks to begin work, or uses a configured implementation word such as `go`.
+
+No ceremony is required. The agent should proceed with normal work once the user clearly moves to doing space.
+
+```text
+User: Okay, shorten the onboarding copy. go
+Agent: Got it. I will shorten the onboarding copy and verify the change.
+```
 
 ## Lounge Snapshot
 
@@ -153,20 +166,32 @@ cp -R skills/gentle-project-lounge .claude/skills/
 
 ### Cursor
 
-Cursor rules are not Agent Skills, so treat this as an adaptation. Copy the skill guidance into a project rule file:
+Cursor rules are not Agent Skills, so treat this as an adaptation. Create a project rule with Cursor-style `.mdc` frontmatter:
 
 ```sh
 mkdir -p .cursor/rules
-cp skills/gentle-project-lounge/SKILL.md .cursor/rules/gentle-project-lounge.mdc
 ```
 
-If your project already has rule structure or frontmatter conventions, keep those and paste in the relevant guidance from `SKILL.md`.
+```md
+---
+description: Use lounge mode when the user explicitly asks for thinking space before implementation.
+alwaysApply: false
+---
+
+# Gentle Project Lounge
+
+Paste or summarize the guidance from `skills/gentle-project-lounge/SKILL.md` here.
+```
+
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If you want examples and multilingual trigger lists available in Cursor, copy `skills/gentle-project-lounge/references/` too and adjust paths, or paste the relevant sections into the `.mdc` file.
 
 ### GitHub Copilot
 
 Copilot custom instructions are not Agent Skills. Use a supported project instruction path such as `.github/copilot-instructions.md` or `AGENTS.md`.
 
-For a new project instruction file:
+Append or paste the relevant guidance from `skills/gentle-project-lounge/SKILL.md` into an existing instruction file. When pasting into plain instruction files, remove the `--- name / description ---` frontmatter.
+
+For a new Copilot instruction file only:
 
 ```sh
 mkdir -p .github
@@ -175,17 +200,31 @@ cp skills/gentle-project-lounge/SKILL.md .github/copilot-instructions.md
 
 Run that only when `.github/copilot-instructions.md` does not already exist. If it does, paste in the relevant lounge-mode guidance instead of overwriting the file.
 
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional. If you want examples and multilingual trigger lists available, copy `skills/gentle-project-lounge/references/` too and adjust paths, or paste the relevant sections into the instruction file.
+
 ### Generic Markdown Instructions
 
 For any other coding agent, copy `skills/gentle-project-lounge/SKILL.md` into the project instruction, rules, memory, or agent guidance file supported by that tool.
 
-If cloning before publication:
+When pasting into a plain Markdown instruction file, remove the `--- name / description ---` frontmatter. Append to existing instructions rather than overwriting them.
+
+`SKILL.md` is self-contained enough to use by itself. Supporting references are optional deep dives. If the target tool supports multiple instruction files, copy `skills/gentle-project-lounge/references/` too and adjust paths. Otherwise, paste the relevant examples or voice trigger sections into the target instruction file.
+
+Clone the published repository:
 
 ```sh
-git clone https://github.com/OWNER/gentle-project-lounge.git
+git clone https://github.com/rthk4w2dd4-create/gentle-project-lounge.git
 ```
 
-Replace `OWNER` with the actual GitHub username or organization.
+### First-Run Check
+
+After installation or adaptation, try:
+
+```text
+lm: testing lounge mode
+```
+
+Expected: the agent replies with a short lounge boundary message and does not start implementation.
 
 ## Safety And Privacy
 
